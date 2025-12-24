@@ -426,6 +426,8 @@ fn clean_json_schema(value: &mut Value) {
                 "maxLength",
                 "minimum",
                 "maximum",
+                "exclusiveMinimum",
+                "exclusiveMaximum",
                 "minItems",
                 "maxItems",
             ];
