@@ -94,7 +94,7 @@ pub async fn handle_chat_completions(
         let error_text = response.text().await.unwrap_or_default();
         last_error = format!("HTTP {}: {}", status_code, error_text);
 
-        if status_code == 429 || status_code == 404 || status_code == 403 || status_code == 401 {
+        if status_code == 429 || status_code == 404 || status_code == 403 || status_code == 401 || status_code == 529 {
             tracing::warn!("OpenAI Upstream {} on attempt {}/{}, rotating account", status_code, attempt + 1, max_attempts);
             if status_code == 401 {
                 // 如果是 401，通知 token_manager 账号可能失效 (这里暂时没有 account_id 可以传)

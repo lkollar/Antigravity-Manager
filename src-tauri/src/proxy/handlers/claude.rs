@@ -184,8 +184,8 @@ pub async fn handle_messages(
         let error_text = response.text().await.unwrap_or_else(|_| format!("HTTP {}", status));
         last_error = format!("HTTP {}: {}", status, error_text);
         
-        // 429/404/403/401 - 轮换账号重试
-        if status.as_u16() == 429 || status.as_u16() == 404 || status.as_u16() == 403 || status.as_u16() == 401 {
+        // 429/404/403/401/529 - 轮换账号重试
+        if status.as_u16() == 429 || status.as_u16() == 404 || status.as_u16() == 403 || status.as_u16() == 401 || status.as_u16() == 529 {
             tracing::warn!("HTTP {} on attempt {}/{}, rotating account", status, attempt + 1, max_attempts);
             continue;
         }

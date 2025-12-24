@@ -195,9 +195,9 @@ impl UpstreamClient {
             
             last_error = format!("HTTP {}: {}", status, error_text);
             
-            // 对于 404/403/401 等，也可以尝试轮换账号
+            // 对于 404/403/401/529 等，也可以尝试轮换账号
             // 错误重连与轮换策略
-            if status.as_u16() == 404 || status.as_u16() == 403 || status.as_u16() == 401 {
+            if status.as_u16() == 404 || status.as_u16() == 403 || status.as_u16() == 401 || status.as_u16() == 529 {
                 tracing::warn!(
                     "HTTP {} on attempt {}/{}, rotating account",
                     status,
