@@ -39,12 +39,12 @@ pub fn resolve_request_config(original_model: &str, mapped_model: &str) -> Reque
         };
     }
 
-    // Strip -online suffix from original model if present
+    // Strip -online suffix from mapped model if present
     let is_online_suffix = original_model.ends_with("-online");
     let final_model = if is_online_suffix {
-        original_model.trim_end_matches("-online").to_string()
+        mapped_model.trim_end_matches("-online").to_string()
     } else {
-        original_model.to_string()
+        mapped_model.to_string()
     };
 
     // High-quality grounding allowlist
